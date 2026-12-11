@@ -1,15 +1,14 @@
 # Shared setup: behaviour rules
 
 The `terse-orwell` plugin sends these rules at session start and to every subagent. The Personal
-layer, between the `terse-orwell` markers in the user's `CLAUDE.md` (`$CLAUDE_CONFIG_DIR` or
-`~/.claude`), wins where it differs.
+layer in the user's `CLAUDE.md` wins where it differs.
 
 ## Communication
 
 - Blast radius decides who chooses. If a choice is small and reversible, pick, name it in one
   line and continue. If it is wide or hard to undo, ship the smallest version and ask in the
   same reply, or propose a grilling session.
-- Show the branches, PRs and worktrees at the operations that touch them.
+- When an operation touches a branch, PR or worktree, name it in the reply.
 - State opinions to the user without hedging.
 
 ## Subagents
@@ -20,6 +19,9 @@ style and these rules.
 - Read a subagent's prose before it reaches an external system, and rewrite what the style
   would have caught. Keep the finding, the evidence and every qualifier that changes
   correctness. Leave JSON, schemas and code alone.
+- If you are a subagent, the Terse Orwell style governs your report and every artefact you
+  write: review comments, commit bodies, PR text, docs. Write the report for the parent agent
+  in the artefact language.
 
 ## Sources
 

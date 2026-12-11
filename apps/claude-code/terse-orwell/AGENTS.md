@@ -23,7 +23,8 @@ Guidance for any AI agent working inside this Plugin directory. `CLAUDE.md` in t
 - Both scripts read `CLAUDE_CONFIG_DIR` before `~/.claude`, so a test profile never touches the user's own files.
 - `write-layer.mjs` never changes a byte outside the markers, including trailing whitespace. With only one marker in the file it refuses and writes nothing.
 - The language hook reads the lines `- Chat language: <x>` and `- Artefact language: <y>`. Keep that format in `skills/setup/SKILL.md` and in the hook together.
-- The output style carries the unslop rules in its own words. The plugin no longer sends or installs the unslop skill, because its text repeated the style in every session and subagent.
+- The output style carries the unslop rules in its own words. Keep them there. A hook that also sent the unslop skill would repeat the same rules in every session and subagent.
+- The output style departs from STE on purpose. Chat uses fragments, and known domain terms go undefined. Keep both.
 - Keep the scripts free of runtime dependencies. `/terse-orwell:setup` calls `write-layer.mjs` with a file path, never a heredoc or a pipe, so the call runs in Bash and in PowerShell. Tests start the two entry scripts as processes and never import them.
 
 ## Where to start

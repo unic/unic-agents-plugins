@@ -21,6 +21,8 @@ rest in one message, in plain prose, numbered:
 4. Do your projects use Gitflow? If yes, the layer gets the Git flow rules below.
 5. Optional: your default package managers. One, several or none, as free text.
 
+Wait for the reply. The step is done when questions 1 to 4 have answers.
+
 ## 2. Build the block
 
 Fill this template. Keep the two language lines exactly in the form shown, because the
@@ -73,19 +75,21 @@ differs.
 Use <package managers> unless the project's own conventions say otherwise.
 ```
 
+The step is done when no `<…>` placeholder and no `<Only when …>` line remains in the block.
+
 ## 3. Write it
 
 Save the filled block with the Write tool to `terse-orwell-layer.md` in the system's temporary
 directory: `$TMPDIR` or `/tmp` on macOS and Linux, `%TEMP%` on Windows. Never save it in the
-project. The writer deletes the file after it writes the block. Then pass that file to the writer. It replaces an
-existing terse-orwell block and keeps the rest of the file, or appends the block when there is
-none:
+project. Then pass that file to the writer:
 
 ```sh
 node "${CLAUDE_PLUGIN_ROOT}/scripts/write-layer.mjs" "<absolute path of the saved file>"
 ```
 
-The command holds no shell syntax beyond quotes, so it runs the same in Bash and in PowerShell.
+The writer replaces an existing terse-orwell block and keeps the rest of the file, or appends
+the block when there is none. It deletes the saved file after it writes the block. The command
+holds no shell syntax beyond quotes, so it runs the same in Bash and in PowerShell.
 
 If the writer exits non-zero, show its message and stop. Never edit the user's `CLAUDE.md` by any
 other means.

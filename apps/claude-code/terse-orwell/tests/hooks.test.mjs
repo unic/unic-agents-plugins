@@ -25,8 +25,8 @@ afterEach(() => {
 
 /**
  * Runs a script as Claude Code does, with stdin and `CLAUDE_CONFIG_DIR` set to
- * the temporary profile. The home directory points there too, so the fallback
- * to `~/.claude` never reads the developer's own files.
+ * the temporary profile. The home directory points there too, so an empty
+ * `CLAUDE_CONFIG_DIR` never reads the developer's own files.
  *
  * @param {string} script
  * @param {string} stdin
@@ -117,6 +117,14 @@ test('the language part injects nothing when both languages match', () => {
 
 test('the language part injects nothing without a Personal layer', () => {
 	assert.equal(hook('UserPromptSubmit', 'language'), null)
+})
+
+test('an unknown part injects nothing', () => {
+	assert.equal(hook('SessionStart', 'unslop'), null)
+})
+
+test('the hook exits 0 on an unknown part', () => {
+	assert.equal(run(INJECT, '{}', ['unslop']).exitCode, 0)
 })
 
 test('the hook exits 0 on a payload that is not JSON', () => {
