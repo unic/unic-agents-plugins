@@ -105,7 +105,6 @@ test('the style part stays under the 10,000-character context cap', () => {
 	assert.ok(context('SubagentStart', 'style').length < 10_000)
 })
 
-
 test('the language part names both languages when they differ', () => {
 	writeLayer(LAYER)
 	assert.equal(context('UserPromptSubmit', 'language'), 'Reply to the user in Spanish; artefacts stay English.')
