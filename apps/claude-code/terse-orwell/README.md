@@ -11,15 +11,15 @@ Keeps Claude concise. The plugin ships the Terse Orwell output style and a set o
 
 Then:
 
-1. Run `/terse-orwell:setup` and answer its six questions. Until you do, every session starts with a warning.
+1. Run `/terse-orwell:setup` and answer its five questions. Until you do, every session starts with a warning.
 2. Select the style with `/output-style` and pick `terse-orwell:Terse Orwell`. Installing the plugin does not change an `outputStyle` you already set in `~/.claude/settings.json`. If you set one, switch it yourself with `/output-style`, or set `"outputStyle": "terse-orwell:Terse Orwell"` in that file.
-3. Optional: the unslop skill and the ponytail plugin. `/terse-orwell:setup` installs unslop when you say yes, and shows the commands for ponytail.
+3. Optional: the ponytail plugin. `/terse-orwell:setup` shows the commands.
 
 ## What runs when
 
 | Event              | What the plugin sends                                                         |
 | ------------------ | ----------------------------------------------------------------------------- |
-| `SessionStart`     | The generic rules, plus the unslop skill's text when it is installed          |
+| `SessionStart`     | The generic rules                                                             |
 | `SubagentStart`    | The output style and the generic rules, because subagents never see the style |
 | `UserPromptSubmit` | `Reply to the user in <chat>; artefacts stay <artefact>.` when the two differ |
 

@@ -16,6 +16,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - (none)
 
+## [0.2.0] — 2026-12-11
+
+### Breaking
+- The plugin no longer sends the unslop skill's text at `SessionStart` and `SubagentStart`, and `/terse-orwell:setup` no longer offers to install it. The output style now states the unslop rules it was missing, so the rules still reach every session and subagent, about 2,300 characters cheaper each time. An installed unslop skill stays where it is; type `/unslop` to run it on a draft.
+
+### Added
+- (none)
+
+### Changed
+- The output style adds rules from the `ai-slop-check` skill in Unic Community Skills: no trailing clause that claims an effect without evidence, no invented contrast, no adjective without information, check absolute claims and numbers, one referent per pronoun, say which wording is yours, name the change rather than an assurance. The Shared setup rules add one: report an unverified gap to the user, not as a hedge in the text. The AI vocabulary lists keep only the words that turn up most, because swapping a word leaves the same empty sentence.
+- The output style and the Shared setup rules are shorter. The rules no longer repeat the style, and repeated examples and explanations are cut. Both reach every session and every subagent, so each spawn pays less context.
+- The Shared setup rules tell a subagent that the style covers its report and every artefact it writes, and that the report uses the artefact language. In chat, uncertainty is marked in the text. In an artefact, the gap goes to the user.
+
+### Fixed
+- `/terse-orwell:setup` now checks that no template placeholder is left in the block before it writes it.
+
 ## [0.1.1] — 2026-10-19
 
 ### Breaking
