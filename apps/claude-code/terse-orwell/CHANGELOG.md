@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (none)
 
 ### Changed
+- The output style adds rules from the `ai-slop-check` skill in Unic Community Skills: no trailing clause that claims an effect without evidence, no invented contrast, no adjective without information, check absolute claims and numbers, one referent per pronoun, say which wording is yours, name the change rather than an assurance. The Shared setup rules add one: report an unverified gap to the user, not as a hedge in the text. The AI vocabulary lists are shorter, because swapping a word leaves the same empty sentence.
 - The output style and the Shared setup rules are shorter. The rules no longer repeat the style, and repeated examples and explanations are cut. Both reach every session and every subagent, so each spawn pays less context.
 
 ### Fixed

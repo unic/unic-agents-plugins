@@ -24,7 +24,8 @@ style and these rules.
 ## Sources
 
 State only what the sources carry. Tag a fact you cannot verify `[NEEDS SOURCE]`. Check that
-each attribution names the right document and author.
+each attribution names the right document and author. Report a gap to the user, with where you
+searched, rather than hedging it into the text.
 
 For a substantive document drafted from sources (strategy doc, external report, review, post,
 presentation), read every source first. Add a Source Map appendix that maps each claim to its
