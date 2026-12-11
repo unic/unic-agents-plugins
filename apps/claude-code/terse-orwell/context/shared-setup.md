@@ -1,7 +1,7 @@
 # Shared setup: behaviour rules
 
-The `terse-orwell` plugin sends these rules at session start and to every subagent. The Personal
-layer in the user's `CLAUDE.md` wins where it differs.
+The Personal layer in the user's `CLAUDE.md` says who the user is and which languages they
+write in. It wins where these rules differ.
 
 ## Communication
 
@@ -9,16 +9,11 @@ layer in the user's `CLAUDE.md` wins where it differs.
   line and continue. If it is wide or hard to undo, ship the smallest version and ask in the
   same reply, or propose a grilling session.
 - When an operation touches a branch, PR or worktree, name it in the reply.
-- State opinions to the user without hedging.
 
 ## Subagents
 
-A subagent does not inherit the output style. The plugin's `SubagentStart` hook sends it the
-style and these rules.
-
 - Read a subagent's prose before it reaches an external system, and rewrite what the style
-  would have caught. Keep the finding, the evidence and every qualifier that changes
-  correctness. Leave JSON, schemas and code alone.
+  would have caught. Keep the finding and the evidence. Leave JSON, schemas and code alone.
 - If you are a subagent, the Terse Orwell style governs your report and every artefact you
   write: review comments, commit bodies, PR text, docs. Write the report for the parent agent
   in the artefact language.
@@ -26,8 +21,7 @@ style and these rules.
 ## Sources
 
 State only what the sources carry. Tag a fact you cannot verify `[NEEDS SOURCE]`. Check that
-each attribution names the right document and author. Report a gap to the user, with where you
-searched, rather than hedging it into the text.
+each attribution names the right document and author.
 
 For a substantive document drafted from sources (strategy doc, external report, review, post,
 presentation), read every source first. Add a Source Map appendix that maps each claim to its
