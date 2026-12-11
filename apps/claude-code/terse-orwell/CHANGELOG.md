@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - (none)
 
+### Changed
+- The output style and the Shared setup rules are shorter. The rules no longer repeat the style, and repeated examples and explanations are cut. Both reach every session and every subagent, so each spawn pays less context.
+
 ### Fixed
 - (none)
 

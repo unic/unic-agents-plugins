@@ -83,7 +83,7 @@ function installUnslop(dir = configDir, text = '# Unslop marker text') {
 }
 
 test('the rules part sends the Shared setup rules', () => {
-	assert.match(context('SessionStart', 'rules'), /## Source accuracy and drafting/)
+	assert.match(context('SessionStart', 'rules'), /## Sources/)
 })
 
 test('SessionStart warns until /setup has written the Personal layer', () => {
