@@ -278,7 +278,7 @@ This repo vendors skills from the sources in the table below. Every one goes thr
 | `cursor/plugins`    | `unslop` only                                      | By name, one skill at a time. Nothing is taken from this source wholesale                                                      |
 | `tt-a1i/archify`    | `archify` and `archify-review`                     | By name. Nothing else is taken from this source                                                                                |
 
-`unslop` cuts AI tells from prose. It is vendored here because this repo's product is prose, and because the maintainer's output style and user `CLAUDE.md` both tell a session to read it. Its frontmatter sets `disable-model-invocation: true`, so an agent reads the file rather than invoking the skill. Take nothing else from `cursor/plugins` without deciding it the same way.
+`unslop` cuts AI tells from prose. It is vendored here because this repo's product is prose, and because the `afk-loop` worker and reviewer prompts tell agents to read it. Its frontmatter sets `disable-model-invocation: true`, so an agent reads the file rather than invoking the skill. Take nothing else from `cursor/plugins` without deciding it the same way.
 
 `archify` renders the diagrams under `apps/<agent>/<plugin>/docs/architecture/` from their source JSON, and `archify-review` is its maintenance companion. They are vendored so every session and worktree can regenerate a diagram without a per-machine install ([#569](https://github.com/unic/unic-agents-plugins/issues/569)).
 
