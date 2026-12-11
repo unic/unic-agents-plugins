@@ -73,15 +73,6 @@ function claudeMd() {
 	return readFileSync(join(configDir, 'CLAUDE.md'), 'utf8')
 }
 
-/**
- * @param {string} [dir] the config directory to install into
- * @param {string} [text] the skill text after its frontmatter
- */
-function installUnslop(dir = configDir, text = '# Unslop marker text') {
-	mkdirSync(join(dir, 'skills', 'unslop'), { recursive: true })
-	writeFileSync(join(dir, 'skills', 'unslop', 'SKILL.md'), `---\nname: unslop\n---\n\n${text}\n`)
-}
-
 test('the rules part sends the Shared setup rules', () => {
 	assert.match(context('SessionStart', 'rules'), /## Sources/)
 })
@@ -90,27 +81,13 @@ test('SessionStart warns until /setup has written the Personal layer', () => {
 	assert.match(hook('SessionStart', 'rules').systemMessage, /Run \/terse-orwell:setup/)
 })
 
-test('SessionStart stops warning once the Personal layer and unslop exist', () => {
+test('SessionStart stops warning once the Personal layer exists', () => {
 	writeLayer(LAYER)
-	installUnslop()
 	assert.equal(hook('SessionStart', 'rules').systemMessage, undefined)
-})
-
-test('SessionStart names the missing unslop skill', () => {
-	assert.match(hook('SessionStart', 'rules').systemMessage, /unslop skill not found/)
 })
 
 test('SubagentStart sends no setup warning', () => {
 	assert.equal(hook('SubagentStart', 'rules').systemMessage, undefined)
-})
-
-test('the unslop part sends the skill text without its frontmatter', () => {
-	installUnslop()
-	assert.equal(context('SessionStart', 'unslop'), '# Unslop marker text')
-})
-
-test('the unslop part sends nothing when unslop is missing', () => {
-	assert.equal(hook('SessionStart', 'unslop'), null)
 })
 
 test('the style part sends the output style without its frontmatter', () => {
@@ -128,37 +105,6 @@ test('the style part stays under the 10,000-character context cap', () => {
 	assert.ok(context('SubagentStart', 'style').length < 10_000)
 })
 
-const LONG_UNSLOP = Array.from({ length: 15 }, (_, n) => `${n} ${'x'.repeat(998)}`).join('\n\n')
-
-test('the first unslop part of a text over the cap stays under the cap', () => {
-	installUnslop(configDir, LONG_UNSLOP)
-	assert.ok(context('SessionStart', 'unslop').length < 10_000)
-})
-
-test('the second unslop part of a text over the cap stays under the cap', () => {
-	installUnslop(configDir, LONG_UNSLOP)
-	assert.ok(context('SessionStart', 'unslop-2').length < 10_000)
-})
-
-test('the two unslop parts together hold the whole text', () => {
-	installUnslop(configDir, LONG_UNSLOP)
-	assert.equal(`${context('SubagentStart', 'unslop')}\n\n${context('SubagentStart', 'unslop-2')}`, LONG_UNSLOP)
-})
-
-test('the second unslop part sends nothing for a text under the cap', () => {
-	installUnslop()
-	assert.equal(hook('SessionStart', 'unslop-2'), null)
-})
-
-test('SessionStart warns when the unslop text needs more than two parts', () => {
-	installUnslop(configDir, 'x'.repeat(25_000))
-	assert.match(hook('SessionStart', 'rules').systemMessage, /more than 2 parts/)
-})
-
-test('the unslop part falls back to ~/.claude when the config directory has none', () => {
-	installUnslop(join(configDir, '.claude'))
-	assert.equal(context('SessionStart', 'unslop'), '# Unslop marker text')
-})
 
 test('the language part names both languages when they differ', () => {
 	writeLayer(LAYER)

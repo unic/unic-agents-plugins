@@ -11,9 +11,6 @@ layer, between the `terse-orwell` markers in the user's `CLAUDE.md` (`$CLAUDE_CO
   same reply, or propose a grilling session.
 - Show the branches, PRs and worktrees at the operations that touch them.
 - State opinions to the user without hedging.
-- Run every prose artefact through the `unslop` rules: docs, comments, descriptions, PR text,
-  wiki pages. Its text arrives in a separate context block when installed. Follow that text,
-  never a remembered rule count.
 
 ## Subagents
 

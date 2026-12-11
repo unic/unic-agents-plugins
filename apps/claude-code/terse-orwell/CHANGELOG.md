@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Breaking
-- (none)
+- The plugin no longer sends the unslop skill's text at `SessionStart` and `SubagentStart`, and `/terse-orwell:setup` no longer offers to install it. The output style now states the unslop rules it was missing, so the rules still reach every session and subagent, about 2,300 characters cheaper each time. An installed unslop skill stays where it is; type `/unslop` to run it on a draft.
 
 ### Added
 - (none)

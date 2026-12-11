@@ -20,10 +20,10 @@ Guidance for any AI agent working inside this Plugin directory. `CLAUDE.md` in t
 ## Rules
 
 - `inject.mjs` exits 0 on every path. A hook that fails must not block a session, a prompt or a subagent spawn.
-- Both scripts read `CLAUDE_CONFIG_DIR` before `~/.claude`, so a test profile never touches the user's own files. The unslop lookup also falls back to `~/.claude`, because `npx skills add -g` installs there.
+- Both scripts read `CLAUDE_CONFIG_DIR` before `~/.claude`, so a test profile never touches the user's own files.
 - `write-layer.mjs` never changes a byte outside the markers, including trailing whitespace. With only one marker in the file it refuses and writes nothing.
 - The language hook reads the lines `- Chat language: <x>` and `- Artefact language: <y>`. Keep that format in `skills/setup/SKILL.md` and in the hook together.
-- The unslop skill is not bundled: the licence of its upstream path is unverified, and an upstream install keeps it current.
+- The output style carries the unslop rules in its own words. The plugin no longer sends or installs the unslop skill, because its text repeated the style in every session and subagent.
 - Keep the scripts free of runtime dependencies. `/terse-orwell:setup` calls `write-layer.mjs` with a file path, never a heredoc or a pipe, so the call runs in Bash and in PowerShell. Tests start the two entry scripts as processes and never import them.
 
 ## Where to start
